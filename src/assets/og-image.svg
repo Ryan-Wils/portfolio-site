@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#fff"/><rect x="0" y="0" width="12" height="630" fill="#2458cf"/>
+<g font-family="Archivo Variable, Arial, sans-serif">
+<text x="80" y="230" fill="#181b20" font-size="132" font-weight="520" letter-spacing="-7">Ryan Wilson</text>
+<text x="84" y="314" fill="#181b20" font-size="35">Frontend developer</text>
+<text x="84" y="412" fill="#59616c" font-size="25">Angular, TypeScript and independent products.</text>
+<text x="84" y="552" fill="#59616c" font-size="22">ryanwilson.co.uk</text>
+<text x="1116" y="552" text-anchor="end" fill="#59616c" font-size="22">Staffordshire, UK</text>
+</g></svg>

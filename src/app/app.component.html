@@ -1,0 +1,19 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+
+    <nav aria-label="Main navigation">
+      <a href="#about" [attr.aria-current]="activeSection() === 'about' ? 'location' : null">About</a>
+      <a href="#work" [attr.aria-current]="activeSection() === 'work' ? 'location' : null">Work</a>
+      <a href="#experience" [attr.aria-current]="activeSection() === 'experience' ? 'location' : null">Experience</a>
+      <a href="#contact" [attr.aria-current]="activeSection() === 'contact' ? 'location' : null">Contact</a>
+    </nav>
+    <a class="cv-link" href="assets/Ryan-Wilson-Resume.docx" download>Download CV <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <app-about-me />
+  <app-projects />
+  <app-experience />
+</main>
+<app-footer />

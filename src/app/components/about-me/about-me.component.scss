@@ -1,0 +1,41 @@
+.about { padding-top: 2rem; padding-bottom: clamp(4rem, 8vw, 8rem); }
+.opening-title { padding-bottom: 2.75rem; }
+h1 { margin: 0; overflow: hidden; padding-bottom: .06em; font-size: clamp(3.5rem, 12.2vw, 11rem); font-weight: 520; font-variation-settings: 'wdth' 100; letter-spacing: -.055em; word-spacing: .04em; line-height: 1.04; }
+h1 span { display: block; }
+.opening-meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 1.35rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-line); }
+.opening-meta p { margin: 0; font-size: 1.125rem; }
+.opening-meta p:last-child { font-size: .85rem; color: var(--color-ink-dim); }
+.about-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.about-copy { max-width: 47ch; }
+.about-copy > p { margin: 0 0 1rem; color: var(--color-ink-dim); font-size: .98rem; }
+.about-copy > .about-lede { color: var(--color-ink); font-size: clamp(1.5rem, 2.4vw, 2.2rem); letter-spacing: -.04em; line-height: 1.25; margin-bottom: 1.5rem; }
+.about-copy a { text-decoration-color: #aeb6c3; }
+.about-copy a:hover { color: var(--color-accent); }
+.personal-note { display: flex; gap: 1.25rem; margin-top: 2rem; align-items: center; }
+.personal-note p { margin: 0 0 1rem; font-size: .8rem; color: var(--color-ink-dim); max-width: 32ch; }
+.portrait { width: 100%; max-width: 320px; height: 400px; justify-self: center; overflow: hidden; }
+.portrait-photo, .portrait img { width: 100%; height: 100%; }
+.portrait img { object-fit: cover; object-position: 50% 45%; }
+.about-links { display: flex; gap: 1.5rem; font-size: .8rem; }
+
+@media (max-width: 900px) {
+  .about-body { gap: 2rem; grid-template-columns: 1fr 1fr; }
+  .about-copy > p { font-size: .9rem; }
+  .personal-note { align-items: start; gap: 1rem; }
+  .portrait { max-width: 260px; height: 330px; }
+  .about-links { gap: .9rem; }
+}
+@media (max-width: 650px) {
+  .about { padding-top: 1.5rem; padding-bottom: 3.5rem; }
+  h1 { font-size: clamp(2.8rem, 13.3vw, 5.5rem); letter-spacing: -.055em; }
+  .opening-title { padding-bottom: 1.75rem; }
+  .opening-meta { margin-top: 1rem; padding-bottom: 1.1rem; }
+  .opening-meta p { font-size: .9rem; }
+  .opening-meta p:last-child { font-size: .75rem; }
+  .about-body { grid-template-columns: 1fr; gap: 2rem; }
+  .about-copy { max-width: none; }
+  .about-copy > .about-lede { font-size: 1.65rem; margin-bottom: 1rem; }
+  .about-copy > p { font-size: .95rem; }
+  .portrait { width: 100%; max-width: none; height: 320px; }
+  .personal-note { margin-top: 1.5rem; align-items: center; }
+}

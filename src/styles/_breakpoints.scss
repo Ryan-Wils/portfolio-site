@@ -1,0 +1,22 @@
+// Shared breakpoint scale. Mobile-first: prefer bp(); bp-down() only when
+// an override genuinely reads better that way.
+@use 'sass:map';
+
+$bp: (
+  sm: 480px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1440px,
+);
+
+@mixin bp($name) {
+  @media (min-width: map.get($bp, $name)) {
+    @content;
+  }
+}
+
+@mixin bp-down($name) {
+  @media (max-width: (map.get($bp, $name) - 0.02px)) {
+    @content;
+  }
+}

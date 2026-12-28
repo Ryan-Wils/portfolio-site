@@ -1,0 +1,17 @@
+<footer id="contact" class="footer" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="footer-main">
+      <div class="contact-heading"><h2 id="contact-title">Contact</h2><p>For project enquiries or roles, email me.</p></div>
+      <div class="contact-copy">
+        <a class="email-link" [href]="'mailto:' + email">{{ email }}<span aria-hidden="true">↗</span></a>
+        <div class="copy-row"><button type="button" (click)="copyEmail()">Copy email address</button><span role="status">{{ copyStatus() }}</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <nav class="socials" aria-label="Social links">
+        @for (social of socials; track social.label) { <a [href]="social.url" target="_blank" rel="noopener noreferrer">{{ social.label }}<span aria-hidden="true">↗</span></a> }
+      </nav>
+    </div>
+    <div class="footer-meta"><span>© {{ year }} Ryan Wilson</span><a href="#">Back to top ↑</a></div>
+  </div>
+</footer>
