@@ -1,46 +1,59 @@
 {
-  "name": "portfolio-site",
-  "version": "0.0.0",
+  "name": "rw-website",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
   "scripts": {
     "ng": "ng",
-    "start": "ng serve rw-website",
-    "build": "ng build rw-website",
-    "watch": "ng build rw-website --watch --configuration development",
-    "test": "ng test rw-website",
-    "test:portfolio": "playwright test"
+    "start": "ng serve",
+    "build": "ng build && node scripts/add-csp.mjs",
+    "test": "ng test --no-watch",
+    "test:e2e": "playwright test",
+    "lint": "ng lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm test && npm run build && npm run test:e2e"
   },
-  "private": true,
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
   "dependencies": {
-    "@angular/animations": "^19.2.0",
-    "@angular/common": "^19.2.0",
-    "@angular/compiler": "^19.2.0",
-    "@angular/core": "^19.2.0",
-    "@angular/forms": "^19.2.0",
-    "@angular/platform-browser": "^19.2.0",
-    "@angular/platform-browser-dynamic": "^19.2.0",
-    "@angular/router": "^19.2.0",
-    "@fontsource-variable/archivo": "^5.2.8",
-    "gsap": "^3.15.0",
-    "rxjs": "~7.8.0",
-    "tslib": "^2.3.0",
-    "zone.js": "~0.15.0"
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@angular/platform-server": "^22.3.4",
+    "@angular/ssr": "^22.3.2",
+    "rxjs": "~7.8",
+    "tslib": "^2.9.1"
   },
   "devDependencies": {
-    "@angular-devkit/core": "~19.2.0",
-    "@angular-devkit/schematics": "~19.2.0",
-    "@angular/build": "^19.2.0",
-    "@angular/cli": "~19.2.0",
-    "@angular/compiler-cli": "^19.2.0",
-    "@axe-core/playwright": "^4.13.0",
-    "@playwright/test": "^1.64.0",
-    "@schematics/angular": "~16.1.4",
-    "@types/jasmine": "~4.3.0",
-    "jasmine-core": "~4.6.0",
-    "karma": "~6.4.0",
-    "karma-chrome-launcher": "~3.2.0",
-    "karma-coverage": "~2.2.0",
-    "karma-jasmine": "~5.1.0",
-    "karma-jasmine-html-reporter": "~2.1.0",
-    "typescript": "~5.6.3"
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.4",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "angular-eslint": "^22.9.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "serve": "^14.2.8",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
   }
 }

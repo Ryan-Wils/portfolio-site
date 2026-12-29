@@ -1,0 +1,43 @@
+<section id="about" class="about container" aria-labelledby="about-title">
+  <div class="opening-title">
+    <h1><span>Ryan Wilson</span></h1>
+    <div class="opening-meta">
+      <p>Senior Frontend Engineer</p>
+      <p>Staffordshire, UK</p>
+    </div>
+  </div>
+  <div class="about-body">
+    <div class="about-copy">
+      <h2 id="about-title" class="visually-hidden">About</h2>
+      <p class="about-lede">I build web applications with Angular and TypeScript.</p>
+      <p>
+        I’m a Senior Frontend Engineer at
+        <a appExternalLink href="https://gridedge.ai">GridEdge AI</a>, building software that helps
+        people understand how their buildings use energy, cut waste and reduce carbon emissions.
+      </p>
+      <p>
+        I also run <a appExternalLink href="https://avernic.co.uk">Avernic</a>, where I’ve designed
+        and built my own products, including WhatTheVet, Exit95 and The Cred Club.
+      </p>
+      <p class="personal-note">
+        Outside work, I’m into running, travelling, golf, gaming and combat sports.
+      </p>
+      <div class="about-links">
+        <a [href]="cvUrl" download>Download my CV</a>
+        <a appExternalLink href="https://github.com/Ryan-Wils">GitHub</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="portrait-photo">
+        <img
+          ngSrc="ryan"
+          ngSrcset="480w, 800w"
+          sizes="(max-width: 650px) 100vw, 320px"
+          fill
+          priority
+          alt="Ryan smiling in a stone archway"
+        />
+      </div>
+    </div>
+  </div>
+</section>

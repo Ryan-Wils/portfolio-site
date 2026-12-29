@@ -1,25 +1,24 @@
 import { defineConfig } from '@playwright/test';
-import { existsSync } from 'node:fs';
 
-const windowsChrome = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const browserPath =
-  process.env['PORTFOLIO_BROWSER_EXECUTABLE'] ||
-  (process.platform === 'win32' && existsSync(windowsChrome)
-    ? windowsChrome
-    : undefined);
+const PORT = 4300;
+const isCi = Boolean(process.env['CI']);
 
+// Tests run against the production build, so they cover prerendering, hydration and the CSP.
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
-  workers: 3,
+  forbidOnly: isCi,
+  retries: isCi ? 1 : 0,
+  reporter: isCi ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
-    baseURL: 'http://127.0.0.1:4200',
-    launchOptions: { executablePath: browserPath },
+    baseURL: `http://localhost:${PORT}`,
+    channel: isCi ? undefined : 'chrome',
+    launchOptions: { executablePath: process.env['BROWSER_PATH'] },
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: 'npm start -- --host 127.0.0.1',
-    url: 'http://127.0.0.1:4200',
-    reuseExistingServer: !process.env['CI'],
+    command: `npm run build && npx serve dist/rw-website/browser --listen ${PORT} --no-clipboard`,
+    port: PORT,
+    reuseExistingServer: false,
   },
 });

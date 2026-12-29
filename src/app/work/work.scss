@@ -1,0 +1,146 @@
+:host {
+  display: block;
+}
+.work {
+  padding-top: 3rem;
+  padding-bottom: 7rem;
+  border-top: 1px solid var(--color-line);
+}
+.work-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  align-items: baseline;
+  margin-bottom: 3.5rem;
+}
+h2 {
+  font-size: clamp(2.5rem, 5.5vw, 5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+  margin: 0;
+}
+.work-heading p {
+  max-width: 32ch;
+  font-size: 0.9rem;
+  margin: 0;
+  color: var(--color-ink-dim);
+}
+.work-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 2.35fr);
+  gap: 3rem;
+  align-items: start;
+}
+.project-tabs {
+  display: grid;
+  padding-top: 0.25rem;
+}
+.project-tabs button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  background: none;
+  padding: 1.4rem 0;
+  position: relative;
+}
+.project-tabs button:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+.project-tabs button::after {
+  content: '↗';
+  content: '↗' / '';
+  position: absolute;
+  top: 1.15rem;
+  right: 0;
+  font-size: 1.5rem;
+  color: var(--color-accent);
+  transform: translate(-6px, 6px);
+  opacity: 0;
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
+}
+.project-tabs button[aria-selected='true']::after {
+  opacity: 1;
+  transform: none;
+}
+.project-tabs button[aria-selected='true'] .project-name {
+  color: var(--color-accent);
+}
+.project-tabs button:hover .project-name {
+  color: var(--color-accent);
+}
+.project-name {
+  display: block;
+  font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  padding-right: 1.5rem;
+}
+.project-type {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-ink-dim);
+  margin-top: 0.5rem;
+}
+.project-panels {
+  min-width: 0;
+  position: relative;
+}
+@media (max-width: 900px) {
+  .work-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .work-heading {
+    margin-bottom: 2rem;
+  }
+  .project-tabs {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .project-tabs button,
+  .project-tabs button:last-child {
+    padding: 1rem 0;
+    border-bottom: 0;
+  }
+  .project-tabs button::after {
+    display: none;
+  }
+  .project-name {
+    font-size: 1.15rem;
+    padding-right: 0;
+  }
+}
+@media (max-width: 650px) {
+  .work {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+  }
+  .work-heading {
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+  .work-heading p {
+    margin-top: 1rem;
+    max-width: 35ch;
+    font-size: 0.85rem;
+  }
+  .project-tabs {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1rem;
+  }
+  .project-tabs button,
+  .project-tabs button:last-child {
+    padding: 0.8rem 0;
+  }
+  .project-name {
+    font-size: 1rem;
+  }
+  .project-type {
+    display: none;
+  }
+}

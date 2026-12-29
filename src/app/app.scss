@@ -1,0 +1,102 @@
+:host {
+  display: block;
+}
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 30;
+  padding: 0.75rem 1rem;
+  background: var(--color-ink);
+  color: #fff;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+/* Named so it stays above the project preview while a view transition runs. */
+.site-header {
+  view-transition-name: site-header;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgb(255 255 255 / 96%);
+  backdrop-filter: blur(12px);
+}
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 88px;
+  gap: 2rem;
+}
+nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+nav a {
+  position: relative;
+  font-size: 0.8rem;
+  text-decoration: none;
+  padding-block: 0.5rem;
+}
+nav a::after {
+  content: '';
+  position: absolute;
+  height: 1px;
+  background: currentColor;
+  bottom: 0.25rem;
+  left: 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+nav a:hover::after,
+nav a[aria-current]::after {
+  transform: scaleX(1);
+}
+nav a[aria-current] {
+  color: var(--color-accent);
+}
+.cv-link {
+  font-size: 0.8rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cv-link span {
+  display: inline-block;
+  margin-left: 0.5rem;
+  transition: transform 0.25s;
+}
+.cv-link:hover span {
+  transform: translateY(3px);
+}
+main:focus {
+  outline: none;
+}
+@media (max-width: 650px) {
+  .header-inner {
+    min-height: 76px;
+    gap: 0.5rem;
+    padding-block: 0.8rem;
+  }
+  nav {
+    gap: 1rem;
+  }
+  nav a,
+  .cv-link {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 480px) {
+  .header-inner {
+    flex-wrap: wrap;
+  }
+  nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .cv-link {
+    display: none;
+  }
+}

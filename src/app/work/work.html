@@ -1,0 +1,45 @@
+<section id="work" class="work container" aria-labelledby="work-title">
+  <div class="work-heading">
+    <h2 id="work-title">Work</h2>
+    <p>A few of the products I designed and built through Avernic.</p>
+  </div>
+  <div class="work-layout">
+    <div
+      class="project-tabs"
+      role="tablist"
+      aria-label="Independent projects"
+      [attr.aria-orientation]="orientation()"
+    >
+      @for (project of projects; track project.id) {
+        <button
+          #tab
+          type="button"
+          role="tab"
+          [id]="'tab-' + project.id"
+          [attr.aria-selected]="project.id === selectedId()"
+          [attr.aria-controls]="'panel-' + project.id"
+          [tabIndex]="project.id === selectedId() ? 0 : -1"
+          (click)="select(project.id)"
+          (keydown)="moveSelection($event, $index)"
+        >
+          <span class="project-name">{{ project.name }}</span>
+          <span class="project-type">{{ project.type }}</span>
+        </button>
+      }
+    </div>
+    <div class="project-panels">
+      @for (project of projects; track project.id) {
+        <div
+          role="tabpanel"
+          tabindex="0"
+          [id]="'panel-' + project.id"
+          [attr.aria-labelledby]="'tab-' + project.id"
+          [hidden]="project.id !== selectedId()"
+        >
+          <app-project-panel [project]="project" (enlarge)="screenshotDialog.open($event)" />
+        </div>
+      }
+    </div>
+  </div>
+</section>
+<app-screenshot-dialog #screenshotDialog [project]="selectedProject()" />

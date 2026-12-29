@@ -1,57 +1,32 @@
-# See http://help.github.com/ignore-files/ for more about ignoring files.
-
 # Compiled output
 /dist
-/tmp
 /out-tsc
-/bazel-out
 
-# Node
+# Dependencies and caches
 /node_modules
-npm-debug.log
-yarn-error.log
-
-# IDEs and editors
-.idea/
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
-.claude
-
-# Visual Studio Code
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-.history/*
-
-# Miscellaneous
-/.angular/cache
-.sass-cache/
-/connect.lock
+/.angular
 /coverage
-/libpeerconnection.log
-testem.log
-/typings
+
+# Test output
+/test-results
+/playwright-report
+
+# Editors
+.idea/
+*.sublime-workspace
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.history/
+
+# Tools
+.claude
+.netlify
 
 # System files
 .DS_Store
 Thumbs.db
 
-
-
-
-.nx/cache
-.nx/workspace-data
-
-# Browser verification output
-/test-results
-/playwright-report
-
-# CV: contains personal contact details, kept locally and never committed
-/src/assets/*.docx
-/src/assets/*.pdf
+# Personal document, only in the private repository
+/public/assets/*.docx

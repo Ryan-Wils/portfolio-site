@@ -1,0 +1,24 @@
+@let preview = project().preview;
+<!-- Escape closes a modal dialog natively, so the backdrop click needs no keyboard equivalent. -->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<dialog
+  #dialog
+  aria-labelledby="screenshot-title"
+  (close)="onClose()"
+  (click)="closeOnBackdrop($event)"
+>
+  <div class="toolbar">
+    <h2 id="screenshot-title">{{ title() }}</h2>
+    <button type="button" (click)="close()">Close {{ preview.kind }}</button>
+  </div>
+  @if (isOpen()) {
+    <img
+      [ngSrc]="preview.image"
+      ngSrcset="480w, 800w, 1280w"
+      sizes="(max-width: 1248px) 100vw, 1200px"
+      [width]="preview.width"
+      [height]="preview.height"
+      [alt]="title() + ', enlarged'"
+    />
+  }
+</dialog>

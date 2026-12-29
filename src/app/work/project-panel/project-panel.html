@@ -1,0 +1,40 @@
+@let item = project();
+<article>
+  <button
+    #imageButton
+    type="button"
+    class="screenshot-button"
+    [class.artwork-button]="isArtwork()"
+    [attr.aria-label]="'Enlarge ' + item.name + ' ' + item.preview.kind"
+    (click)="enlarge.emit(imageButton)"
+  >
+    <span class="preview-image">
+      <img
+        [ngSrc]="item.preview.image"
+        ngSrcset="480w, 800w, 1280w"
+        sizes="(max-width: 900px) 90vw, 62vw"
+        fill
+        [alt]="caption()"
+      />
+    </span>
+    <span class="enlarge-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5" />
+      </svg>
+    </span>
+  </button>
+  <div class="preview-tools">
+    @if (item.url) {
+      <a appExternalLink [href]="item.url">Visit {{ item.name }}</a>
+    } @else {
+      <span class="artwork-caption">{{ caption() }}</span>
+    }
+    <button #textButton type="button" (click)="enlarge.emit(textButton)">
+      View full {{ item.preview.kind }}<span class="visually-hidden"> for {{ item.name }}</span>
+    </button>
+  </div>
+  <div class="project-description">
+    <p>{{ item.description }}</p>
+    <p class="contribution">{{ item.contribution }}</p>
+  </div>
+</article>

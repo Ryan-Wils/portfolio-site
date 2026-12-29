@@ -1,0 +1,29 @@
+<section id="experience" class="experience container" aria-labelledby="experience-title">
+  <div class="experience-heading">
+    <h2 id="experience-title">Experience</h2>
+    <p>I’ve been building for the web professionally since 2018.</p>
+    <a [href]="cvUrl" download>Download my CV</a>
+  </div>
+  <div class="experience-list">
+    @for (job of jobs; track job.company) {
+      <details class="experience-item" [open]="$first">
+        <summary>
+          <span class="position">
+            <span class="company">{{ job.company }}</span>
+            <span class="role">{{ job.role }}</span>
+          </span>
+          <span class="dates">{{ job.dates }}</span>
+          <span class="expand-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="experience-detail">
+          <ul>
+            @for (highlight of job.highlights; track highlight) {
+              <li>{{ highlight }}</li>
+            }
+          </ul>
+          <a appExternalLink [href]="job.url">Visit {{ job.company }}</a>
+        </div>
+      </details>
+    }
+  </div>
+</section>

@@ -1,0 +1,126 @@
+.footer {
+  background: var(--color-accent);
+  color: #fff;
+  padding-top: clamp(3rem, 5vw, 5rem);
+  overflow: hidden;
+}
+.footer-main {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgb(255 255 255 / 28%);
+}
+h2 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+  margin: 0 0 1.25rem;
+}
+.contact-heading p {
+  margin: 0;
+  font-size: 0.9rem;
+  max-width: 25ch;
+}
+.contact-copy {
+  align-self: center;
+}
+.email-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: clamp(1.2rem, 3vw, 2.8rem);
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  border-bottom: 1px solid rgb(255 255 255 / 55%);
+  padding-bottom: 0.5rem;
+}
+.email-link .arrow {
+  transition: transform 0.3s;
+}
+.email-link:hover .arrow {
+  transform: translate(4px, -4px);
+}
+.copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  min-height: 2rem;
+}
+.copy-row button {
+  border: 0;
+  background: none;
+  padding: 0.25rem 0;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.copy-row [role='status'] {
+  font-size: 0.8rem;
+}
+.socials {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding-block: 2rem;
+}
+.socials a {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 0.6rem;
+  font-size: 0.85rem;
+  text-decoration: none;
+  border-bottom: 1px solid rgb(255 255 255 / 28%);
+}
+.socials .arrow {
+  transition: transform 0.25s;
+}
+.socials a:hover .arrow {
+  transform: translate(3px, -3px);
+}
+.footer-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.75rem;
+  border-top: 1px solid rgb(255 255 255 / 28%);
+  padding-block: 1.5rem;
+}
+.footer-meta a {
+  text-decoration: none;
+}
+.footer-meta a:hover {
+  text-decoration: underline;
+}
+:where(a, button):focus-visible {
+  outline-color: #fff;
+}
+@media (max-width: 900px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .contact-heading p {
+    max-width: none;
+  }
+  .contact-copy {
+    max-width: 640px;
+  }
+}
+@media (max-width: 650px) {
+  .footer-main {
+    padding-bottom: 2rem;
+  }
+  .email-link {
+    font-size: clamp(1.15rem, 5.5vw, 1.8rem);
+  }
+  .socials {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1.5rem;
+    padding-block: 3rem 2rem;
+  }
+}

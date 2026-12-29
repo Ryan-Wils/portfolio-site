@@ -1,0 +1,21 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <nav aria-label="Main navigation">
+      @for (section of sections; track section.id) {
+        <a
+          [href]="'#' + section.id"
+          [attr.aria-current]="activeSection() === section.id ? 'location' : null"
+          >{{ section.label }}</a
+        >
+      }
+    </nav>
+    <a class="cv-link" [href]="cvUrl" download>Download CV <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <app-about />
+  <app-work />
+  <app-experience />
+</main>
+<app-contact />

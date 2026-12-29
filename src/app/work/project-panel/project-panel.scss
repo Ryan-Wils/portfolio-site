@@ -1,0 +1,129 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+/* Named so changing project can wipe from one preview to the next. See styles.scss. */
+.screenshot-button {
+  view-transition-name: project-preview;
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: clamp(1.5rem, 4vw, 4rem);
+  background: #eaf0fb;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  cursor: zoom-in;
+}
+.preview-image {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 11;
+  box-shadow: 0 16px 40px rgb(23 49 99 / 12%);
+}
+.preview-image img {
+  object-fit: cover;
+  object-position: top;
+}
+.artwork-button {
+  background: #1e1f1a;
+  padding: 2rem;
+}
+.artwork-button .preview-image {
+  box-shadow: none;
+}
+.artwork-button img {
+  object-fit: contain;
+  object-position: center;
+}
+.enlarge-icon {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #181b20;
+  background: #fff;
+}
+.enlarge-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.screenshot-button:hover .enlarge-icon {
+  color: var(--color-accent);
+}
+.preview-tools {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding-top: 1rem;
+  font-size: 0.8rem;
+}
+.preview-tools a {
+  text-decoration-color: #aeb6c3;
+}
+.preview-tools a:hover,
+.preview-tools button:hover {
+  color: var(--color-accent);
+}
+.preview-tools button {
+  border: 0;
+  background: none;
+  color: var(--color-ink-dim);
+  font-size: inherit;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.artwork-caption {
+  color: var(--color-ink-dim);
+}
+.project-description {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+.project-description p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+}
+.project-description .contribution {
+  font-size: 0.9rem;
+  color: var(--color-ink-dim);
+  letter-spacing: 0;
+}
+@media (max-width: 650px) {
+  .screenshot-button {
+    padding: 1.25rem;
+  }
+  .artwork-button {
+    padding: 0.75rem;
+  }
+  .project-description {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .project-description p {
+    font-size: 1rem;
+  }
+  .project-description .contribution {
+    font-size: 0.9rem;
+  }
+  .preview-tools {
+    font-size: 0.75rem;
+  }
+  .enlarge-icon {
+    width: 28px;
+    height: 28px;
+    right: 0.4rem;
+    bottom: 0.4rem;
+  }
+}
